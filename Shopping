@@ -1,0 +1,86 @@
+
+products = {
+    "laptop": 50000,
+    "mobile": 20000,
+    "headphones": 1500,
+    "keyboard": 1000,
+    "mouse": 500
+}
+
+cart = {}
+
+def show_products():
+    print("\n===== AVAILABLE PRODUCTS =====")
+
+    for product, price in products.items():
+        print(product.title(), "- Rs.", price)
+
+def add_to_cart():
+    product = input("Enter product name: ").lower()
+
+    if product in products:
+        quantity = int(input("Enter quantity: "))
+
+        if quantity <= 0:
+            print("Invalid quantity!")
+            return
+
+        cart[product] = cart.get(product, 0) + quantity
+        print("Product added to cart!")
+    else:
+        print("Product not available!")
+
+def view_cart():
+    if not cart:
+        print("Your cart is empty!")
+        return
+
+    print("\n===== YOUR SHOPPING CART =====")
+    total = 0
+
+    for product, quantity in cart.items():
+        price = products[product] * quantity
+        total += price
+
+        print(product.title(), "x", quantity, "=", price)
+
+    print("Total Amount: Rs.", total)
+
+def remove_product():
+    product = input("Enter product to remove: ").lower()
+
+    if product in cart:
+        del cart[product]
+        print("Product removed!")
+    else:
+        print("Product not found in cart!")
+
+while True:
+    print("\n===== SHOPPING CART =====")
+    print("1. View Products")
+    print("2. Add Product")
+    print("3. View Cart")
+    print("4. Remove Product")
+    print("5. Checkout")
+    print("6. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        show_products()
+    elif choice == "2":
+        add_to_cart()
+    elif choice == "3":
+        view_cart()
+    elif choice == "4":
+        remove_product()
+    elif choice == "5":
+        view_cart()
+        if cart:
+            print("Order placed successfully!")
+            cart.clear()
+    elif choice == "6":
+        print("Thank you for shopping!")
+        break
+    else:
+        print("Invalid choice!")
