@@ -1,0 +1,73 @@
+
+employees = []
+
+def add_employee():
+    name = input("Enter employee name: ")
+    employee_id = input("Enter employee ID: ")
+    basic_salary = float(input("Enter basic salary: "))
+
+    if basic_salary <= 0:
+        print("Invalid salary!")
+        return
+
+    hra = basic_salary * 0.20
+    da = basic_salary * 0.10
+    tax = basic_salary * 0.05
+
+    gross_salary = basic_salary + hra + da
+    net_salary = gross_salary - tax
+
+    employee = {
+        "name": name,
+        "id": employee_id,
+        "basic": basic_salary,
+        "gross": gross_salary,
+        "net": net_salary
+    }
+
+    employees.append(employee)
+    print("Employee added successfully!")
+
+def view_employees():
+    if not employees:
+        print("No employee records!")
+        return
+
+    for emp in employees:
+        print("\nEmployee Name:", emp["name"])
+        print("Employee ID:", emp["id"])
+        print("Basic Salary:", emp["basic"])
+        print("Gross Salary:", emp["gross"])
+        print("Net Salary:", emp["net"])
+
+def search_employee():
+    emp_id = input("Enter employee ID: ")
+
+    for emp in employees:
+        if emp["id"] == emp_id:
+            print("Employee Found:", emp["name"])
+            print("Net Salary:", emp["net"])
+            return
+
+    print("Employee not found!")
+
+while True:
+    print("\n===== EMPLOYEE SALARY SYSTEM =====")
+    print("1. Add Employee")
+    print("2. View Employees")
+    print("3. Search Employee")
+    print("4. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        add_employee()
+    elif choice == "2":
+        view_employees()
+    elif choice == "3":
+        search_employee()
+    elif choice == "4":
+        print("Thank you!")
+        break
+    else:
+        print("Invalid choice!")
