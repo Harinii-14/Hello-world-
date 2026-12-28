@@ -1,0 +1,106 @@
+
+inventory = {}
+
+def add_product():
+    product_id = input("Enter product ID: ")
+
+    if product_id in inventory:
+        print("Product ID already exists!")
+        return
+
+    name = input("Enter product name: ")
+    quantity = int(input("Enter quantity: "))
+    price = float(input("Enter price: "))
+
+    if quantity < 0 or price < 0:
+        print("Quantity and price cannot be negative!")
+        return
+
+    inventory[product_id] = {
+        "name": name,
+        "quantity": quantity,
+        "price": price
+    }
+
+    print("Product added successfully!")
+
+
+def view_products():
+    if not inventory:
+        print("No products available.")
+        return
+
+    print("\n--- INVENTORY LIST ---")
+
+    for product_id, details in inventory.items():
+        print("ID:", product_id)
+        print("Name:", details["name"])
+        print("Quantity:", details["quantity"])
+        print("Price: Rs.", details["price"])
+        print("----------------------")
+
+
+def update_stock():
+    product_id = input("Enter product ID: ")
+
+    if product_id not in inventory:
+        print("Product not found!")
+        return
+
+    quantity = int(input("Enter new quantity: "))
+
+    if quantity < 0:
+        print("Quantity cannot be negative!")
+        return
+
+    inventory[product_id]["quantity"] = quantity
+    print("Stock updated successfully!")
+
+
+def search_product():
+    product_id = input("Enter product ID: ")
+
+    if product_id in inventory:
+        product = inventory[product_id]
+        print("Product:", product["name"])
+        print("Quantity:", product["quantity"])
+        print("Price: Rs.", product["price"])
+    else:
+        print("Product not found!")
+
+
+def calculate_stock_value():
+    total = 0
+
+    for product in inventory.values():
+        total += product["quantity"] * product["price"]
+
+    print("Total inventory value: Rs.", total)
+
+
+while True:
+    print("\n===== INVENTORY MANAGEMENT =====")
+    print("1. Add Product")
+    print("2. View Products")
+    print("3. Update Stock")
+    print("4. Search Product")
+    print("5. Calculate Stock Value")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_product()
+    elif choice == "2":
+        view_products()
+    elif choice == "3":
+        update_stock()
+    elif choice == "4":
+        search_product()
+    elif choice == "5":
+        calculate_stock_value()
+    elif choice == "6":
+        print("Exiting Inventory Management...")
+        break
+    else:
+        print("Invalid choice!")
