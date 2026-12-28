@@ -1,0 +1,95 @@
+
+income = 0
+expenses = []
+
+def add_income():
+    global income
+    amount = float(input("Enter your monthly income: "))
+
+    if amount <= 0:
+        print("Enter a valid amount!")
+        return
+
+    income += amount
+    print("Income added successfully!")
+
+
+def add_expense():
+    category = input("Enter expense category: ")
+    amount = float(input("Enter expense amount: "))
+
+    if amount <= 0:
+        print("Enter a valid amount!")
+        return
+
+    expenses.append({
+        "category": category,
+        "amount": amount
+    })
+
+    print("Expense added successfully!")
+
+
+def view_expenses():
+    if not expenses:
+        print("No expenses recorded.")
+        return
+
+    print("\n--- EXPENSE DETAILS ---")
+
+    for expense in expenses:
+        print("Category:", expense["category"])
+        print("Amount: Rs.", expense["amount"])
+        print("----------------------")
+
+
+def calculate_total():
+    total = sum(item["amount"] for item in expenses)
+    print("Total expenses: Rs.", total)
+    print("Monthly income: Rs.", income)
+    print("Remaining balance: Rs.", income - total)
+
+
+def show_summary():
+    total = sum(item["amount"] for item in expenses)
+    savings = income - total
+
+    print("\n===== MONTHLY SUMMARY =====")
+    print("Income: Rs.", income)
+    print("Expenses: Rs.", total)
+    print("Savings: Rs.", savings)
+
+    if savings > 0:
+        print("Good! You have money saved.")
+    elif savings == 0:
+        print("Your income is fully spent.")
+    else:
+        print("Warning! You have exceeded your income.")
+
+
+while True:
+    print("\n===== PERSONAL BUDGET PLANNER =====")
+    print("1. Add Income")
+    print("2. Add Expense")
+    print("3. View Expenses")
+    print("4. Calculate Balance")
+    print("5. Monthly Summary")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        add_income()
+    elif choice == "2":
+        add_expense()
+    elif choice == "3":
+        view_expenses()
+    elif choice == "4":
+        calculate_total()
+    elif choice == "5":
+        show_summary()
+    elif choice == "6":
+        print("Thank you for using Budget Planner!")
+        break
+    else:
+        print("Invalid choice!")
