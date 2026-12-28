@@ -1,0 +1,47 @@
+
+def calculate_bill(units):
+    if units <= 100:
+        bill = units * 1.5
+
+    elif units <= 200:
+        bill = (100 * 1.5) + ((units - 100) * 2.5)
+
+    elif units <= 300:
+        bill = (100 * 1.5) + (100 * 2.5) + ((units - 200) * 4)
+
+    else:
+        bill = (100 * 1.5) + (100 * 2.5) + (100 * 4)
+        bill += (units - 300) * 6
+
+    return bill
+
+def main():
+    print("===== ELECTRICITY BILL CALCULATOR =====")
+
+    customer = input("Enter customer name: ")
+    consumer_id = input("Enter consumer ID: ")
+    units = int(input("Enter electricity units: "))
+
+    if units < 0:
+        print("Invalid units!")
+        return
+
+    bill = calculate_bill(units)
+
+    service_charge = 50
+    total = bill + service_charge
+
+    print("\n===== BILL DETAILS =====")
+    print("Customer Name:", customer)
+    print("Consumer ID:", consumer_id)
+    print("Units Consumed:", units)
+    print("Energy Charge: Rs.", bill)
+    print("Service Charge: Rs.", service_charge)
+    print("Total Bill: Rs.", total)
+
+    if total > 1000:
+        print("High electricity consumption!")
+    else:
+        print("Normal electricity consumption.")
+
+main()
