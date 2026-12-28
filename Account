@@ -1,0 +1,112 @@
+
+accounts = {}
+
+def create_account():
+    account_number = input("Enter account number: ")
+
+    if account_number in accounts:
+        print("Account already exists!")
+        return
+
+    name = input("Enter account holder name: ")
+    balance = float(input("Enter opening balance: "))
+
+    if balance < 0:
+        print("Balance cannot be negative!")
+        return
+
+    accounts[account_number] = {
+        "name": name,
+        "balance": balance
+    }
+
+    print("Account created successfully!")
+
+
+def deposit_money():
+    account_number = input("Enter account number: ")
+
+    if account_number not in accounts:
+        print("Account not found!")
+        return
+
+    amount = float(input("Enter deposit amount: "))
+
+    if amount <= 0:
+        print("Enter a valid amount!")
+        return
+
+    accounts[account_number]["balance"] += amount
+    print("Money deposited successfully!")
+
+
+def withdraw_money():
+    account_number = input("Enter account number: ")
+
+    if account_number not in accounts:
+        print("Account not found!")
+        return
+
+    amount = float(input("Enter withdrawal amount: "))
+    balance = accounts[account_number]["balance"]
+
+    if amount <= 0:
+        print("Enter a valid amount!")
+    elif amount > balance:
+        print("Insufficient balance!")
+    else:
+        accounts[account_number]["balance"] -= amount
+        print("Money withdrawn successfully!")
+
+
+def check_balance():
+    account_number = input("Enter account number: ")
+
+    if account_number in accounts:
+        print("Account Holder:", accounts[account_number]["name"])
+        print("Available Balance: Rs.",
+              accounts[account_number]["balance"])
+    else:
+        print("Account not found!")
+
+
+def view_accounts():
+    if not accounts:
+        print("No accounts available!")
+        return
+
+    print("\n--- ALL BANK ACCOUNTS ---")
+
+    for number, details in accounts.items():
+        print("Account Number:", number)
+        print("Account Holder:", details["name"])
+        print("Balance: Rs.", details["balance"])
+        print("------------------------")
+
+
+while True:
+    print("\n===== BANK MANAGEMENT SYSTEM =====")
+    print("1. Create Account")
+    print("2. Deposit Money")
+    print("3. Withdraw Money")
+    print("4. Check Balance")
+    print("5. View All Accounts")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        create_account()
+    elif choice == "2":
+        deposit_money()
+    elif choice == "3":
+        withdraw_money()
+    elif choice == "4":
+        check_balance()
+    elif choice == "5":
+        view_accounts()
+    elif choice == "6":
+        print("Thank you for using Bank Management System!")
+        break
+    else:
+        print("Invalid choice!")
