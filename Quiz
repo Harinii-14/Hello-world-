@@ -1,0 +1,59 @@
+
+questions = [
+    {
+        "question": "1. Which language is used for AI?",
+        "options": ["A. HTML", "B. Python", "C. CSS", "D. SQL"],
+        "answer": "B"
+    },
+    {
+        "question": "2. What is the output of 5 + 5?",
+        "options": ["A. 10", "B. 15", "C. 20", "D. 25"],
+        "answer": "A"
+    },
+    {
+        "question": "3. Which is a database?",
+        "options": ["A. Python", "B. MySQL", "C. HTML", "D. CSS"],
+        "answer": "B"
+    },
+    {
+        "question": "4. Which symbol is used for comments in Python?",
+        "options": ["A. //", "B. <!--", "C. #", "D. **"],
+        "answer": "C"
+    },
+    {
+        "question": "5. Which function displays output?",
+        "options": ["A. input()", "B. print()", "C. type()", "D. len()"],
+        "answer": "B"
+    }
+]
+
+score = 0
+
+print("===== PYTHON QUIZ =====")
+
+for q in questions:
+    print("\n" + q["question"])
+
+    for option in q["options"]:
+        print(option)
+
+    user_answer = input("Enter your answer: ").upper()
+
+    if user_answer == q["answer"]:
+        print("Correct answer!")
+        score += 1
+    else:
+        print("Wrong answer!")
+
+print("\n===== QUIZ RESULT =====")
+print("Total Questions:", len(questions))
+print("Correct Answers:", score)
+print("Wrong Answers:", len(questions) - score)
+print("Final Score:", score * 20, "%")
+
+if score >= 4:
+    print("Excellent performance!")
+elif score >= 3:
+    print("Good job!")
+else:
+    print("Keep practicing!")
